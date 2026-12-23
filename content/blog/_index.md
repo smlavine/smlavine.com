@@ -1,5 +1,5 @@
 ---
 title: Sebastian LaVine's blog
 params:
-  lastUpdated: 2024-12-04
+  lastUpdated: 2026-12-23
 ---

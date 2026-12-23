@@ -1,14 +1,18 @@
 {{ `<?xml version="1.0" encoding="utf-8"?>` | safeHTML }}
-<feed xmlns="http://www.w3.org/2005/Atom">
-<id>{{ .URL }}</id>
-<title>{{ .Title }}</title>
-<updated>{{ site.Generated.Format "2006-01-02T15:04:05Z07:00" }}</updated>
-<link href="{{ .URL | safeURL }}" rel="alternate"/>
-{{ range .Pages }}<entry>
-	<id>{{ .URL }}</id>
-	<title>{{ .Title }}</title>
-	<updated>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</updated>
-	<link href="{{ .URL | safeURL }}" rel="alternate"/>
-</entry>
-{{ end -}}
-</feed>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>{{ .Title }}</title>
+		<description/>
+		<link>{{ .URL | safeURL }}</link>
+		<language>en-us</language>
+		{{ range .Pages }}
+		<item>
+			<link>{{ .URL | safeURL }}</link>
+			<guid>{{ .URL | safeURL }}</guid>
+			<title>{{ .Title }}</title>
+			<pubDate>{{ .Date.Format "Fri, 02 Jan 2006 15:04:05" }}</pubDate>
+			<description>{{ .Content }}</description>
+		</item>
+		{{ end -}}
+	</channel>
+</rss>
