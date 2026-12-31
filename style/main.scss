@@ -19,6 +19,8 @@ h1 {
 
 .blurb {
   display: flex;
+  align-items: center;
+  justify-content: space-around;
 }
 
 $blurb-width: 768px;
@@ -29,15 +31,8 @@ $blurb-width: 768px;
   }
 }
 
-.blurb > :first-child {
-  text-align: center;
-  flex-basis: 50%;
-}
-
 .blurb > img:nth-child(2) {
-  flex-basis: 50%;
-  max-width: 40%;
-  max-height: auto;
+  width: 50%;
 }
 
 .colored-list-container {
